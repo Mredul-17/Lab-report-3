@@ -1,0 +1,66 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+public:
+    int id;
+    string name;
+
+    Person(int i, string n) {
+        id = i;
+        name = n;
+    }
+
+    virtual void displayRole() {
+        cout << "Person Information" << endl;
+    }
+};
+
+class AcademicStaff : virtual public Person {
+public:
+    AcademicStaff(int i, string n) : Person(i, n) {}
+};
+
+class AdministrativeStaff : virtual public Person {
+public:
+    AdministrativeStaff(int i, string n) : Person(i, n) {}
+};
+
+class DepartmentHead : public AcademicStaff,
+                       public AdministrativeStaff {
+public:
+    DepartmentHead(int i, string n)
+        : Person(i, n),
+          AcademicStaff(i, n),
+          AdministrativeStaff(i, n) {}
+
+    void displayRole() override {
+        cout << "Department Head Information" << endl;
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+        cout << "Role: Department Head" << endl;
+    }
+};
+template <class T>
+void displayValue(T value) {
+    cout << "Value: " << value << endl;
+}
+
+int main() {
+    DepartmentHead d(101, "Mridul");
+
+    Person *ptr;
+    ptr = &d;
+
+    ptr->displayRole();
+
+    cout << "\nFunction Template:" << endl;
+
+    displayValue(100);
+    displayValue(85.5);
+    displayValue("University");
+
+    return 0;
+}
