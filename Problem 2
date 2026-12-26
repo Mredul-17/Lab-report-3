@@ -1,0 +1,49 @@
+
+#include <iostream>
+using namespace std;
+
+class Device {
+public:
+    int deviceCode;
+
+    Device(int c) {
+        deviceCode = c;
+    }
+
+    virtual void showDetails() {
+        cout << "Device Code: " << deviceCode << endl;
+    }
+};
+
+class SecurityDevice : virtual public Device {
+public:
+    SecurityDevice(int c) : Device(c) {}
+};
+
+class EnvironmentalDevice : virtual public Device {
+public:
+    EnvironmentalDevice(int c) : Device(c) {}
+};
+
+class SmartHomeController : public SecurityDevice,
+                            public EnvironmentalDevice {
+public:
+    SmartHomeController(int c)
+        : Device(c), SecurityDevice(c), EnvironmentalDevice(c) {}
+
+    void showDetails() override {
+        cout << "Smart Home Controller Details" << endl;
+        cout << "Device Code: " << deviceCode << endl;
+    }
+};
+
+int main() {
+    SmartHomeController s(101);
+
+    Device *ptr;
+    ptr = &s;
+
+    ptr->showDetails();
+
+    return 0;
+}
